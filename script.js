@@ -122,3 +122,76 @@
 // console.log(findMax([3,,4,5,6,7,]))
 
 
+//13 
+// function removeDuplicate(arr){
+//     return [...new Set(arr)];
+
+// }
+// console.log(removeDuplicate([1,2,2,3,3,4]))
+
+
+//14
+// function flattenArray(arr){
+//     return arr.flat();
+
+// }
+// console.log (flattenArray([1,[2,3],[4,5]]));
+
+//15
+// function chunkArray(arr, size) {
+//     let result = [];
+//     let index = 0;
+    
+//     while (index < arr.length) {
+//         result.push(arr.slice(index, index + size));
+//         index += size;
+//     }
+    
+//     return result;
+// }
+
+// console.log(chunkArray([1, 2, 3, 4, 5], 2));
+
+//16
+// function countProperties(obj){
+//     return Object.keys(obj).length; 
+// }
+
+// console.log(countProperties({a:1, b:2, c:3}));
+
+
+//17
+// function mergeObject(obj1, obj2) {
+//     return {
+//         ...obj1,
+//         ...obj2
+//     };
+// }
+
+// console.log(mergeObject({ a: 1 }, { b: 2 }));
+
+
+//18
+// function fizzBuzz(n) {
+//     let result = [];
+
+//     for (let i = 1; i <= n; i++) {
+
+//         if (i % 3 === 0 && i % 5 === 0) {
+//             result.push("FizzBuzz");
+
+//         } else if (i % 3 === 0) {
+//             result.push("Fizz");
+
+//         } else if (i % 5 === 0) {
+//             result.push("Buzz");
+
+//         } else {
+//             result.push(i);
+//         }
+//     }
+
+//     console.log(result.join(", "));
+// }
+
+// fizzBuzz(15);
