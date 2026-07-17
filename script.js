@@ -195,3 +195,49 @@
 // }
 
 // fizzBuzz(15);
+
+
+//19
+// function invertObject(obj) {
+//     return Object.entries(obj).reduce((acc, [key, value]) => {
+//         acc[value] = key;
+//         return acc;
+//     }, {});
+// }
+
+// console.log(invertObject({ a: 1, b: 2 }));
+
+
+//20
+function findDuplicateNames(arr) {
+  const count = {};
+  const duplicates = [];
+
+  for (const person of arr) {
+    const name = person.name;
+
+    if (count[name]) {
+      count[name]++;
+    } else {
+      count[name] = 1;
+    }
+  }
+
+  
+  for (const name in count) {
+    if (count[name] > 1) {
+      duplicates.push(name);
+    }
+  }
+
+  return duplicates;
+}
+
+// Test
+const people = [
+  { name: "Ali" },
+  { name: "Sara" },
+  { name: "Ali" }
+];
+
+console.log(findDuplicateNames(people));
