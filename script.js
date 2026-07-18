@@ -209,35 +209,277 @@
 
 
 //20
-function findDuplicateNames(arr) {
-  const count = {};
-  const duplicates = [];
+// function findDuplicateNames(arr) {
+//   const count = {};
+//   const duplicates = [];
 
-  for (const person of arr) {
-    const name = person.name;
+//   for (const person of arr) {
+//     const name = person.name;
 
-    if (count[name]) {
-      count[name]++;
-    } else {
-      count[name] = 1;
-    }
-  }
+//     if (count[name]) {
+//       count[name]++;
+//     } else {
+//       count[name] = 1;
+//     }
+//   }
 
   
-  for (const name in count) {
-    if (count[name] > 1) {
-      duplicates.push(name);
-    }
-  }
+//   for (const name in count) {
+//     if (count[name] > 1) {
+//       duplicates.push(name);
+//     }
+//   }
 
-  return duplicates;
+//   return duplicates;
+// }
+
+// // Test
+// const people = [
+//   { name: "Ali" },
+//   { name: "Sara" },
+//   { name: "Ali" }
+// ];
+
+// console.log(findDuplicateNames(people));
+
+
+//25
+// function memoize(fn) {
+//   const cache = {};
+
+//   return function (num) {
+//     if (cache[num] !== undefined) {
+//       console.log("From Cache");
+//       return cache[num];
+//     }
+
+//     console.log("Computed");
+
+//     const result = fn(num);
+//     cache[num] = result;
+
+//     return result;
+//   };
+// }
+
+// // Example
+// const memoAdd = memoize(n => n + 10);
+
+// console.log(memoAdd(5)); // Computed -> 15
+// console.log(memoAdd(5)); // From Cache -> 15
+// console.log(memoAdd(8)); // Computed -> 18
+// console.log(memoAdd(8)); // From Cache -> 18
+
+//21
+// function sayHello(n){
+//   if (n===0){
+//     return ;
+//   }
+//   console.log('hello')
+//   sayHello(n-1)
+
+// }
+// sayHello(3);
+
+//22
+// function fibonacci(n) {
+//     if (n === 0) return 0;
+//     if (n === 1) return 1;
+
+//     let first = 0;
+//     let second = 1;
+
+//     for (let i = 2; i <= n; i++) {
+//         let next = first + second;
+//         first = second;
+//         second = next;
+//     }
+
+//     return second;
+// }
+
+// console.log(fibonacci(6)); 
+
+//23
+// function makeCounter() {
+//     let count = 0;  // private variable
+
+//     return {
+//         increment: function () {
+//             count++;
+//         },
+
+//         decrement: function () {
+//             count--;
+//         },
+
+//         getCount: function () {
+//             return count;
+//         }
+//     };
+// }
+
+
+// const c = makeCounter();
+
+// c.increment();
+// c.increment();
+
+// console.log(c.getCount()); // 2
+
+// c.decrement();
+
+// console.log(c.getCount()); // 1
+
+
+//24
+// function curry(fn) {
+//     return function(a) {
+//         return function(b) {
+//             return fn(a, b);
+//         };
+//     };
+// }
+
+
+// const add = curry((a, b) => a + b);
+
+// console.log(add(2)(3)); 
+
+//25
+// function memoize(fn) {
+//     let cache = {};  // result store করার জন্য
+
+//     return function(n) {
+
+//         if (cache[n]) {
+//             return cache[n]; // cache এ থাকলে return
+//         }
+
+//         let result = fn(n); // নতুন হলে calculate
+
+//         cache[n] = result; // cache এ save
+
+//         return result;
+//     };
+// }
+
+
+// const memoAdd = memoize(n => n + 10);
+
+// console.log(memoAdd(5)); // 15 (computed)
+// console.log(memoAdd(5)); // 15 (from cache)
+
+//ES6+
+
+//26
+// const user = {
+//     firstName: "Sara",
+//     lastName: "Khan",
+//     age: 25
+// };
+
+
+// const { firstName: name, lastName, age } = user;
+
+
+// console.log(name);        
+// console.log(lastName);                           
+// console.log(age);
+
+
+
+//27
+// function mergeArrays(...arrays) {
+//     return [].concat(...arrays);
+// }
+
+
+// console.log(mergeArrays([1, 2], [3, 4], [5]));
+
+
+//28
+// function delay(ms) {
+//     return new Promise((resolve) => {
+//         setTimeout(() => {
+//             resolve();
+//         }, ms);
+//     });
+// }
+
+
+// delay(1000)
+//     .then(() => {
+//         console.log("1 sec");
+//         return delay(2000);
+//     })
+//     .then(() => {
+//         console.log("3 sec total");
+//     });
+
+
+//29
+// async function getUserData(id) {
+//     const user = await new Promise((resolve) => {
+//         setTimeout(() => {
+//             resolve({
+//                 id: id,
+//                 name: "Test User"
+//             });
+//         }, 500);
+//     });
+
+//     return user;
+// }
+
+
+// getUserData(1).then((data) => {
+//     console.log(data);
+// });
+
+//30
+// const user = {
+//     profile: null
+// };
+
+// const city = user?.profile?.address?.city ?? "Unknown";
+
+// console.log(city);
+
+//31
+// function search(text) {
+//     console.log("Searching:", text);
+// }
+
+// const debouncedSearch = debounce(search, 300);
+
+// debouncedSearch("H");
+// debouncedSearch("He");
+// debouncedSearch("Hel");
+// debouncedSearch("Hell");
+// debouncedSearch("Hello");
+
+function throttle(fn, limit) {
+    let lastCall = 0;
+
+    return function (...args) {
+        const now = Date.now();
+
+        if (now - lastCall >= limit) {
+            lastCall = now;
+            fn(...args);
+        }
+    };
 }
 
-// Test
-const people = [
-  { name: "Ali" },
-  { name: "Sara" },
-  { name: "Ali" }
-];
+// Example
+function onScroll() {
+    console.log("Scrolling...");
+}
 
-console.log(findDuplicateNames(people));
+const throttledScroll = throttle(onScroll, 200);
+
+// Test
+throttledScroll();
+throttledScroll();
+throttledScroll();
