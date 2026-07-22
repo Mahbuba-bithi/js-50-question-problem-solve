@@ -459,27 +459,311 @@
 // debouncedSearch("Hell");
 // debouncedSearch("Hello");
 
-function throttle(fn, limit) {
-    let lastCall = 0;
+// function throttle(fn, limit) {
+//     let lastCall = 0;
 
-    return function (...args) {
-        const now = Date.now();
+//     return function (...args) {
+//         const now = Date.now();
 
-        if (now - lastCall >= limit) {
-            lastCall = now;
-            fn(...args);
-        }
-    };
-}
+//         if (now - lastCall >= limit) {
+//             lastCall = now;
+//             fn(...args);
+//         }
+//     };
+// }
 
-// Example
-function onScroll() {
-    console.log("Scrolling...");
-}
+// // Example
+// function onScroll() {
+//     console.log("Scrolling...");
+// }
 
-const throttledScroll = throttle(onScroll, 200);
+// const throttledScroll = throttle(onScroll, 200);
 
-// Test
-throttledScroll();
-throttledScroll();
-throttledScroll();
+// // Test
+// throttledScroll();
+// throttledScroll();
+// throttledScroll();
+
+
+
+
+//33
+// function deepClone(obj, seen = new WeakMap()) {
+//     if (obj === null || typeof obj !== 'object') {
+//         return obj;
+//     }
+
+//     if (seen.has(obj)) {
+//         return seen.get(obj);
+//     }
+
+//     const clone = Array.isArray(obj) ? [] : {};
+//     seen.set(obj, clone);
+
+//     Reflect.ownKeys(obj).forEach(key => {
+//         clone[key] = deepClone(obj[key], seen);
+//     });
+
+//     return clone;
+// }
+
+
+// const a = { x: { y: 1 } };
+// const b = deepClone(a);
+
+// b.x.y = 99;
+
+// console.log(a.x.y); // 
+// console.log(b.x.y); //
+
+//34
+// class EventEmitter {
+//     constructor() {
+//         this.events = {};
+//     }
+
+//     // Add listener
+//     on(event, listener) {
+//         if (!this.events[event]) {
+//             this.events[event] = [];
+//         }
+
+//         this.events[event].push(listener);
+//     }
+
+//     // Emit event
+//     emit(event, ...args) {
+//         if (!this.events[event]) return;
+
+//         for (let listener of this.events[event]) {
+//             listener(...args);
+//         }
+//     }
+
+//     // Remove listener
+//     off(event, listener) {
+//         if (!this.events[event]) return;
+
+//         this.events[event] = this.events[event].filter(
+//             fn => fn !== listener
+//         );
+//     }
+// }
+
+
+//35
+// function myMap(arr, callback) {
+//     let result = [];
+
+//     for (let i = 0; i < arr.length; i++) {
+//         result.push(callback(arr[i], i, arr));
+//     }
+
+//     return result;
+// }
+
+//36
+// function safeJsonParse(str) {
+//     try {
+//         return JSON.parse(str);
+//     } catch (error) {
+//         return null;
+//     }
+// }
+
+// // Test
+// console.log(safeJsonParse('{"a":1}')); // { a: 1 }
+// console.log(safeJsonParse('bad json')); // null
+// console.log(safeJsonParse('[1,2,3]')); // [1, 2, 3]
+// console.log(safeJsonParse('{')); // null
+
+
+//37
+// async function retry(fn, times) {
+//     for (let attempt = 1; attempt <= times; attempt++) {
+//         try {
+//             return await fn();
+//         } catch (error) {
+//             if (attempt === times) {
+//                 throw error;
+//             }
+//         }
+//     }
+// }
+
+//38
+// function myPromiseAll(promises) {
+//     return new Promise((resolve, reject) => {
+//         const results = [];
+//         let completedCount = 0;
+//         const promisesArray = Array.from(promises);
+
+//         if (promisesArray.length === 0) {
+//             resolve(results);
+//             return;
+//         }
+
+//         promisesArray.forEach((promise, index) => {
+//             Promise.resolve(promise)
+//                 .then(value => {
+//                     results[index] = value;
+//                     completedCount++;
+
+//                     if (completedCount === promisesArray.length) {
+//                         resolve(results);
+//                     }
+//                 })
+//                 .catch(reject);
+//         });
+//     });
+// }
+
+
+
+// function flattenObject(obj, prefix = '') {
+//     const result = {};
+
+//     for (let key in obj) {
+//         if (obj.hasOwnProperty(key)) {
+//             const newKey = prefix ? `${prefix}.${key}` : key;
+
+//             if (typeof obj[key] === 'object' && obj[key] !== null && !Array.isArray(obj[key])) {
+//                 Object.assign(result, flattenObject(obj[key], newKey));
+//             } else {
+//                 result[newKey] = obj[key];
+//             }
+//         }
+//     }
+
+//     return result;
+// }
+
+
+//40
+// function groupBy(arr, key) {
+//     return arr.reduce((result, currentItem) => {
+//         const groupKey = currentItem[key];
+        
+//         if (!result[groupKey]) {
+//             result[groupKey] = [];
+//         }
+        
+//         result[groupKey].push(currentItem);
+//         return result;
+//     }, {});
+// }
+
+//41
+
+// function twoSum(arr, target) {
+//   const map = {};
+
+//   for (let i = 0; i < arr.length; i++) {
+//     const current = arr[i];
+//     const needed = target - current;
+
+//     if (map[needed] !== undefined) {
+//       return [map[needed], i];
+//     }
+
+//     map[current] = i;
+//   }
+
+//   return [];
+// }
+
+// console.log(twoSum([2, 7, 11, 15], 9));
+// // Output: [0, 1]
+// ```
+
+
+
+//42
+// function isAnagram(str1, str2) {
+//   const sortedStr1 = str1.split("").sort().join("");
+//   const sortedStr2 = str2.split("").sort().join("");
+
+//   return sortedStr1 === sortedStr2;
+// }
+
+// console.log(isAnagram("listen", "silent")); 
+// console.log(isAnagram("hello", "world"));   
+
+
+//43
+// function findMissing(arr, n) {
+//   const total = (n * (n + 1)) / 2;
+//   const sum = arr.reduce((acc, num) => acc + num, 0);
+
+//   return total - sum;
+// }
+
+// console.log(findMissing([1, 2, 4, 5], 5)); 
+
+
+//44
+// function isValidParentheses(str) {
+//   const stack = [];
+//   const pairs = {
+//     ")": "(",
+//     "]": "[",
+//     "}": "{"
+//   };
+
+//   for (let char of str) {
+//     if (char === "(" || char === "[" || char === "{") {
+//       stack.push(char);
+//     } else {
+//       if (stack.pop() !== pairs[char]) {
+//         return false;
+//       }
+//     }
+//   }
+
+//   return stack.length === 0;
+// }
+
+// console.log(isValidParentheses("()[]{}")); 
+// console.log(isValidParentheses("([)]"));  
+
+//45
+// function binarySearch(arr, target) {
+//   let left = 0;
+//   let right = arr.length - 1;
+
+//   while (left <= right) {
+//     const middle = Math.floor((left + right) / 2);
+
+//     if (arr[middle] === target) {
+//       return middle;
+//     }
+
+//     if (arr[middle] < target) {
+//       left = middle + 1;
+//     } else {
+//       right = middle - 1;
+//     }
+//   }
+
+//   return -1;
+// }
+
+// console.log(binarySearch([1, 3, 5, 7, 9], 7));
+// // Output: 3
+
+// console.log(binarySearch([1, 3, 5, 7, 9], 6));
+
+//46
+// function wordCount(sentence) {
+//   const words = sentence.split(" ");
+
+//   return words.reduce((count, word) => {
+//     count[word] = (count[word] || 0) + 1;
+//     return count;
+//   }, {});
+// }
+
+// console.log(wordCount("the cat sat on the mat"));
+
+
+
