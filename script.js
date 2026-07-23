@@ -766,4 +766,69 @@
 // console.log(wordCount("the cat sat on the mat"));
 
 
+//47
 
+// function longestWord(sentence) {
+//   const words = sentence.split(" ");
+
+//   return words.reduce((longest, word) => {
+//     return word.length > longest.length ? word : longest;
+//   });
+// }
+
+// console.log(longestWord("The quick brown fox"));
+
+
+//48
+// function rotateArray(arr, k) {
+//   k = k % arr.length;
+
+//   const lastPart = arr.slice(-k);
+//   const firstPart = arr.slice(0, -k);
+
+//   return lastPart.concat(firstPart);
+// }
+
+// console.log(rotateArray([1, 2, 3, 4, 5], 2));
+
+//49
+// function romanToInt(s) {
+//   const values = {
+//     I: 1,
+//     V: 5,
+//     X: 10,
+//     L: 50,
+//     C: 100,
+//     D: 500,
+//     M: 1000
+//   };
+
+//   let total = 0;
+
+//   for (let i = 0; i < s.length; i++) {
+//     if (values[s[i]] < values[s[i + 1]]) {
+//       total -= values[s[i]];
+//     } else {
+//       total += values[s[i]];
+//     }
+//   }
+
+//   return total;
+// }
+
+// console.log(romanToInt("III")); 
+
+
+//50
+
+// function pascalRow(n) {
+//   const row = [1];
+
+//   for (let i = 1; i <= n; i++) {
+//     const nextVal = (row[i - 1] * (n - i + 1)) / i;
+//     row.push(nextVal);
+//   }
+
+//   return row;
+// }
+ 
